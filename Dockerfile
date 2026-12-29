@@ -4,10 +4,9 @@
 FROM golang:1.27.5 AS builder
 
 WORKDIR /src
-# 配置 Go 模块代理为国内源
-ENV GOPROXY=https://goproxy.cn,direct
-ENV GOSUMDB=sum.golang.google.cn
-
+# 使用 Go 官方代理
+ENV GOPROXY=https://proxy.golang.org,direct
+ENV GOSUMDB=sum.golang.org
 COPY go.mod go.sum ./
 RUN go mod download
 
@@ -25,10 +24,8 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 WORKDIR /app
 
-# 1. 先安装必要工具，然后配置阿里云镜像源
-RUN apt-get update && apt-get install -y ca-certificates wget gnupg && \
-    sed -i 's|http://archive.ubuntu.com|https://mirrors.aliyun.com|g' /etc/apt/sources.list && \
-    sed -i 's|http://security.ubuntu.com|https://mirrors.aliyun.com|g' /etc/apt/sources.list
+# 1. 安装必要工具，保留 Ubuntu 官方源
+RUN apt-get update && apt-get install -y ca-certificates wget gnupg
 
 # 2. 安装内置浏览器运行依赖（Chromium 库）和中文字体
 RUN apt-get update && apt-get install -y --no-install-recommends \
