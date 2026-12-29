@@ -70,7 +70,11 @@ func NewBrowser(headless bool, options ...Option) *headless_browser.Browser {
 		headless_browser.WithLanguage("zh-CN"), // 面向小红书
 		// 品牌报 Chrome。
 		// 注：hardware-concurrency 不设，交给 seed 派生。
-		headless_browser.WithExtraFlags(map[string]string{"fingerprint-brand": "Chrome"}),
+		headless_browser.WithExtraFlags(map[string]string{
+    "fingerprint-brand": "Chrome",
+    "disable-gpu": "",
+    "disable-dev-shm-usage": "",
+}),
 	}
 	opts = append(opts, headless_browser.WithChromeBinPath(binPath))
 
